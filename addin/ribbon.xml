@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui" onLoad="OnReviewLoad">
+  <ribbon startFromScratch="false"><tabs><tab id="manuscriptReviewTab" label="书稿审阅"><group id="manuscriptReviewGroup" label="书稿审阅助手">
+    <button id="enableManuscriptReview" label="启用助手" size="large" onAction="OnEnableReview" supertip="启用书稿问答并打开侧栏。"/>
+    <button id="pauseManuscriptReview" label="暂停助手" size="large" onAction="OnPauseReview" supertip="暂停发送与同步，释放侧栏监听，继续编辑正文。"/>
+    <button id="openManuscriptReview" label="打开对话侧栏" size="large" onAction="OnOpenReview" supertip="在当前文档旁提问，读取所选段落并连续追问。"/>
+    <button id="readManuscriptSelection" label="读取选中段落" size="large" onAction="OnReadReviewSelection" supertip="把当前选中的文字直接带入侧栏，不读取附近上下文。侧栏读取超时时可使用此按钮。"/>
+  </group></tab></tabs></ribbon>
+</customUI>

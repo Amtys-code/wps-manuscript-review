@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>书稿审阅 · 原会话</title><link rel="stylesheet" href="/style.css"><script src="/compat.js"></script></head>
+<body class="original-view"><main class="app">
+<header class="header"><div class="brand-mark" aria-hidden="true">阅</div><div class="brand-copy"><h1>书稿审阅</h1><p id="target">请先关联自己的会话</p></div><span class="version-tag">0.4.0</span></header>
+<div class="connection-line"><span id="linkStatus" role="status">正在连接原会话…</span><button id="syncLatest" class="sync-action" title="只读最新一轮，不重发问题">同步最新回答</button></div>
+<p id="syncStatus" class="sync-state" role="status" hidden></p><p id="error" class="connection-error" role="alert" hidden></p>
+<details id="setup" class="review-settings"><summary>会话与连接设置</summary><div class="source-body">
+<div class="button-row"><a id="openChat" hidden target="_blank" rel="noopener noreferrer">打开原会话 ↗</a><button id="refresh" class="text-button">刷新连接</button><a href="/pane.html" class="text-button">独立问答</a></div><p id="webModel" class="caption"></p>
+<label for="project">项目名称</label><input id="project" value="" maxlength="100">
+<label for="name">对话名称</label><input id="name" value="" maxlength="100">
+<label for="url">原对话地址栏链接</label><input id="url" type="url" placeholder="https://chatgpt.com/…/c/…">
+<button id="saveLink" class="secondary-button">保存原会话关联</button>
+<p class="caption">首次使用：在 Chrome 扩展页面打开开发者模式，点击“加载已解压的扩展程序”，升级后双击“打开扩展目录.command”，选择它指出的固定扩展目录。加载窗口可按 ⌘⇧G，粘贴 ~/Library/Application Support/ManuscriptReview/Chrome原会话联动。然后打开原会话，点击扩展图标，粘贴下面的配对码并连接。</p>
+<div class="button-row"><button id="copyPair" class="secondary-button">复制浏览器配对码</button><button id="revoke" class="text-button">撤销浏览器配对</button></div>
+<label id="pairLabel" for="pairCode" hidden>手动复制配对码（粘贴到扩展中）</label><input id="pairCode" readonly hidden aria-labelledby="pairLabel">
+<p class="caption">扩展保持启用，原会话标签页保持打开和登录即可；普通后台使用无需每次切换网页。Chrome 完全退出、电脑睡眠或标签页已冻结时需先恢复运行。本模式无需导入聊天记录，也无需在此重复登录 ChatGPT。</p>
+</div></details>
+<div class="review-source"><div class="source-line"><button id="selection" class="secondary-button">读取选段</button><button id="sourceToggle" class="text-button" aria-controls="sourcePanel" aria-expanded="false">待审原文 · 0 字 ▾</button></div>
+<div id="sourcePanel" class="source-body" hidden><label class="check-label"><input id="includeContext" type="checkbox">读取附近上下文</label><label class="sr-only" for="source">待审原文</label><textarea id="source" class="source-text" rows="3" placeholder="读取选段，或粘贴待审原文"></textarea><div class="source-line"><span id="sourceInfo" class="caption"></span><button id="clearSource" class="text-button">清空选段</button></div><details id="surroundingDetails" hidden><summary>附近上下文</summary><pre id="surrounding"></pre></details></div></div>
+<section id="conversation" class="conversation" aria-label="审稿回复" tabindex="-1"><div id="intro"><strong>审稿回复</strong><p>选中正文，点“读取选段”后提问。已有网页回答可直接同步。</p></div><div id="messages"></div></section>
+<section class="composer-area"><div class="review-presets" aria-label="审稿快捷提问"><button type="button" data-review="核对这里的数据、年份和单位，指出需要更新的数字并给出来源。">核对数据</button><button type="button" data-review="检查这段的论点、论据和推论是否一致，指出需要补证的地方。">检查论证</button><button type="button" data-review="保留原意和事实，把这段改写为适合书稿的正文。">改写正文</button></div><label class="sr-only" for="question">审稿问题</label><div class="composer"><textarea id="question" rows="2" placeholder="这段书稿需要检查什么？"></textarea><div class="composer-footer"><span>⌘ Enter</span><button id="send" class="primary-button" disabled>发送 ↑</button><button id="stop" class="secondary-button" hidden>停止</button></div></div><p id="notice" class="notice" role="status"></p></section>
+</main><script src="/wps-adapter.js" defer></script><script src="/selection.js" defer></script><script src="/input-guard.js" defer></script><script src="/control.js" defer></script><script src="/rich-render.js" defer></script><script src="/linked.js" defer></script></body></html>

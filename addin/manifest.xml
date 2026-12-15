@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest xmlns="http://schemas.wps.cn/oaassist/2019/manifest">
+  <id>manuscript-review</id><version>0.4.0</version><name>书稿审阅助手</name>
+  <description>选中原文，在侧栏向大模型提问。</description><author>Manuscript Review</author>
+  <hosts><host name="wps"/></hosts>
+  <permissions><permission name="document.read"/></permissions>
+  <ribbon src="ribbon.xml"/>
+  <scripts><script src="js/main.js"/></scripts>
+</manifest>

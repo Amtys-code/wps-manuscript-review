@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>书稿审阅助手</title><link rel="stylesheet" href="/style.css"><script src="/compat.js"></script></head>
+<body>
+<main class="app">
+  <div id="demoBanner" class="demo-banner" hidden>界面演示 · 示例回答，不连接模型</div>
+  <header class="header">
+    <div class="brand-mark" aria-hidden="true">阅</div>
+    <div class="brand-copy"><h1>书稿审阅</h1><p>把问题留在文档旁</p></div>
+    <button id="settingsButton" class="icon-button" aria-label="账号与审阅要求" title="账号与审阅要求">设置</button>
+  </header>
+  <div class="connection-line"><span id="connectionStatus" role="status">正在检查连接…</span><button id="refreshStateButton" class="text-button">刷新连接状态</button></div>
+  <p id="connectionError" class="connection-error" role="alert" hidden></p>
+  <div class="connect-card"><strong>此页是独立问答</strong><p class="caption">继续 ChatGPT 项目中的同一条原会话，请使用原会话模式。</p><a href="/linked.html" class="secondary-button">继续项目原会话 →</a></div>
+
+  <section id="connectCard" class="connect-card" aria-label="连接 ChatGPT">
+    <div class="eyebrow">连接你的 ChatGPT</div>
+    <p>使用符合条件的会员额度，在这里提问。登录会在系统浏览器中完成。</p>
+    <button id="signInButton" class="chatgpt-button">Continue with ChatGPT</button>
+    <button id="cancelLoginButton" class="text-button" hidden>取消这次登录</button>
+    <p id="loginStatus" class="caption" role="status">首次使用需授权本助手使用会员额度。</p>
+  </section>
+
+  <section id="modelBar" class="model-bar" aria-label="模型与思考强度">
+    <div class="model-select"><label for="modelSelect">对话模型</label><select id="modelSelect" disabled><option value="">连接成功后加载模型</option></select></div>
+    <button id="refreshModelsButton" class="icon-button" aria-label="刷新模型列表" title="刷新模型列表">刷新</button>
+    <div class="model-select effort-select"><label for="effortSelect">思考强度</label><select id="effortSelect" disabled><option value="">模型默认</option></select></div>
+    <div id="modelStatus" class="caption">连接后可选择账号可用的模型和受支持的思考强度。</div>
+    <div class="plan-line"><span id="planLabel">尚未连接 ChatGPT</span><a href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer">管理用量</a></div>
+  </section>
+
+  <details id="sourceDetails" class="source-card" open>
+    <summary><span>待审原文</span><span id="sourceCount" class="badge">未带入</span></summary>
+    <div class="source-body">
+      <div class="source-toolbar"><button id="readSelectionButton" class="secondary-button">读取 WPS 选中段落</button><button id="clearSourceButton" class="text-button">清空</button></div>
+      <label class="check-label"><input id="includeContext" type="checkbox">同时读取附近上下文</label>
+      <label class="sr-only" for="sourceText">待审原文，可手动粘贴或编辑</label>
+      <textarea id="sourceText" class="source-text" rows="3" placeholder="选中段落后点击读取，也可以把原文粘贴到这里。"></textarea>
+      <div id="sourceInfo" class="caption">只带入你选择的材料。</div>
+      <details id="surroundingDetails" class="surrounding" hidden><summary>查看已带入的附近上下文</summary><div id="surroundingText"></div></details>
+    </div>
+  </details>
+
+  <div class="conversation-toolbar"><span id="threadTitle">审阅对话</span><div><button id="historyButton" class="text-button">历史对话</button><button id="importButton" class="text-button">导入旧对话</button><button id="exportButton" class="text-button">导出</button><button id="newChatButton" class="text-button">新对话</button></div></div>
+  <div class="history-status"><span id="historySaveStatus">对话自动保存在本机</span><label for="contextSelect">发送范围</label><select id="contextSelect"><option value="0">完整对话</option><option value="10">最近20条消息</option><option value="20">最近40条消息</option></select></div>
+  <section id="conversation" class="conversation" aria-label="审阅对话" aria-live="polite" aria-relevant="additions">
+    <div id="emptyState" class="empty-state"><span class="empty-icon" aria-hidden="true">“</span><h2>这一段，讲清楚了吗？</h2><p>带入原文，提出你的疑问。<br>可以检查论证，也可以继续追问。</p></div>
+    <details id="importedDetails" class="imported-details" hidden><summary id="importedLabel">已导入的旧对话</summary><pre id="importedPreview"></pre></details>
+    <div id="messages"></div>
+  </section>
+
+  <section class="composer-area" aria-label="输入问题">
+    <div class="quick-actions" aria-label="审稿快捷提问">
+      <button data-preset="logic">检查逻辑</button><button data-preset="clarity">消除歧义</button><button data-preset="terms">解释概念</button><button data-preset="rewrite">改写这段</button>
+    </div>
+    <div class="composer"><label class="sr-only" for="questionText">你的审稿问题</label><textarea id="questionText" rows="2" placeholder="例如：这段是否缺少一个适用前提？"></textarea><div class="composer-footer"><span>⌘ Enter 发送</span><button id="sendButton" class="primary-button">发送问题 <span aria-hidden="true">↑</span></button><button id="stopButton" class="secondary-button" hidden>停止生成</button></div></div>
+    <div id="notice" class="notice" role="status"></div>
+    <p class="footnote">本助手不会自动改动书稿。回答可复制后自行采纳。</p>
+  </section>
+</main>
+
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+  <div class="dialog-header"><h2 id="settingsTitle">账号与审阅要求</h2><button id="closeSettingsButton" class="icon-button" aria-label="关闭设置">关闭</button></div>
+  <section><h3>ChatGPT 连接</h3><p id="accountInfo" class="caption">尚未连接</p><label for="profileSelect">选择已保存的连接</label><select id="profileSelect"><option value="">尚无连接</option></select><div class="button-row"><button id="reconnectButton" class="secondary-button">重新连接</button><button id="addAccountButton" class="secondary-button">添加账号</button><button id="logoutButton" class="text-button">退出登录</button></div><a class="usage-link" href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer">管理 ChatGPT 用量与授权 ↗</a></section>
+  <section><h3>额外审阅要求</h3><label class="caption" for="rulesText">可写入你的术语约定、行文偏好和本章背景。之后的问题会附带这些要求。</label><textarea id="rulesText" rows="6" maxlength="12000" placeholder="例如：面向没有技术背景的企业管理者；检查必要前提是否交代清楚；保留原意，避免空泛套话。"></textarea><button id="saveRulesButton" class="primary-button">保存要求</button></section>
+  <p class="caption">插件内的对话独立保存于当前窗口，不会读取你在 ChatGPT 网页中的聊天记录或记忆。关闭 WPS 前可导出需要保留的对话。</p>
+</dialog>
+
+<dialog id="historyDialog" aria-labelledby="historyTitle"><div class="dialog-header"><h2 id="historyTitle">本机历史对话</h2><button id="closeHistoryButton" class="text-button">关闭</button></div><p class="caption">选中一份对话后继续提问。发送时会使用当前连接的 ChatGPT 账号。</p><label for="historySelect">选择对话</label><select id="historySelect" size="6"></select><div class="button-row"><button id="openHistoryButton" class="primary-button">打开并续聊</button><button id="exportJsonButton" class="secondary-button">导出当前对话 JSON</button><button id="deleteHistoryButton" class="text-button">删除所选对话</button></div></dialog>
+
+<dialog id="importDialog" aria-labelledby="importTitle"><div class="dialog-header"><h2 id="importTitle">导入旧对话</h2><button id="closeImportButton" class="text-button">关闭</button></div><p class="caption">本次登录不会自动同步 ChatGPT 网页旧聊天。可粘贴记录，或选择 ChatGPT 导出的 conversations.json、本助手的 JSON。只导入文本，不包含附件和网页记忆；导入后，点击发送才会带给模型。</p><label for="importFile">选择 JSON 文件（最多50MB）</label><input id="importFile" type="file" accept=".json,application/json"><label for="importConversationSelect">文件中的对话</label><select id="importConversationSelect" disabled><option>先选择文件</option></select><label for="importScope">从文件导入的范围</label><select id="importScope"><option value="0">完整的当前分支</option><option value="20">最近20条消息</option><option value="40">最近40条消息</option></select><p id="importInfo" class="caption"></p><label for="importText">或者粘贴已有对话（最多12万字，作为历史背景）</label><textarea id="importText" rows="7" maxlength="120000" placeholder="在这里粘贴你和 ChatGPT 之前的讨论记录。"></textarea><label for="importName">对话名称</label><input id="importName" type="text" maxlength="80" placeholder="例如：第四章审阅"><p id="importError" class="connection-error" role="alert" hidden></p><button id="confirmImportButton" class="primary-button">导入并继续对话</button></dialog>
+
+<dialog id="welcomeDialog" aria-labelledby="welcomeTitle"><div class="welcome-mark" aria-hidden="true">✓</div><h2 id="welcomeTitle">你正在使用 ChatGPT 会员额度</h2><p>在本助手发送的问题，会连同带入的原文和当前对话发送给 OpenAI。你可以在 ChatGPT 设置中查看用量并调整本助手的额度。</p><a class="usage-link" href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer">管理用量 ↗</a><button id="acknowledgeButton" class="primary-button">知道了</button></dialog>
+<script src="/wps-adapter.js"></script><script src="/selection.js"></script><script src="/input-guard.js"></script><script src="/control.js"></script><script src="/history.js"></script><script src="/app.js"></script>
+</body></html>

@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "书稿原会话联动",
+  "description": "将 WPS 书稿审阅中的本次问题发送到已关联的 ChatGPT 原会话，并显示新回复。",
+  "version": "0.4.0",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["http://127.0.0.1/*", "https://chatgpt.com/*"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_popup": "popup.html", "default_title": "书稿原会话联动"},
+  "content_scripts": [{"matches": ["https://chatgpt.com/*"], "js": ["page.js", "content.js"], "run_at": "document_idle", "all_frames": false}],
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; connect-src http://127.0.0.1:58931"}
+}
